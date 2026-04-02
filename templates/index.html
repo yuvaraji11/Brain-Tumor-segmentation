@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Brain Tumor Segmentation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #333;
+      font-family: "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .container {
+      margin-top: 40px;
+      margin-bottom: 40px;
+      max-width: 1000px;
+    }
+
+    .upload-box {
+      border: 2px dashed #007bff;
+      border-radius: 10px;
+      padding: 35px;
+      text-align: center;
+      background-color: #f9f9f9;
+      transition: 0.3s ease;
+    }
+
+    .upload-box:hover {
+      background-color: #f1f8ff;
+    }
+
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+      padding: 10px 25px;
+      font-weight: 500;
+      border-radius: 6px;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    .result-card {
+      background-color: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .result-image {
+      border-radius: 10px;
+      width: 100%;
+      height: auto;
+      border: 1px solid #ccc;
+    }
+
+    .image-caption {
+      font-weight: 600;
+      text-align: center;
+      margin-top: 10px;
+      color: #444;
+    }
+
+    .alert-success {
+      background-color: #d1e7dd;
+      color: #0f5132;
+      border: none;
+      font-weight: 600;
+    }
+
+    .alert-danger {
+      background-color: #f8d7da;
+      color: #842029;
+      border: none;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 10px 0;
+      color: #666;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    🧠 Brain Tumor Segmentation
+  </header>
+
+  <div class="container">
+    <!-- Upload Form -->
+    <form action="/" method="POST" enctype="multipart/form-data" class="mb-5">
+      <div class="upload-box">
+        <h5 class="mb-3 text-secondary">Upload MRI Files (FLAIR, T1, T1CE, T2)</h5>
+        <input type="file" name="files" multiple required class="form-control mb-3" accept=".nii,.nii.gz">
+        <button type="submit" class="btn btn-primary">Predict Tumor</button>
+      </div>
+    </form>
+
+    {% if error %}
+      <div class="alert alert-danger text-center">{{ error }}</div>
+    {% endif %}
+
+    {% if result_image %}
+    <!-- Results Section -->
+    <div class="result-card mt-5">
+      <h4 class="text-center mb-4 text-primary fw-semibold">Prediction Results</h4>
+
+      <div class="row text-center mb-4">
+        <div class="col-md-4 mb-4">
+          <img src="{{ url_for('static', filename='results/original.png') }}" alt="Original MRI" class="result-image">
+          <div class="image-caption">Original MRI Slice</div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <img src="{{ url_for('static', filename='results/mask.png') }}" alt="Mask" class="result-image">
+          <div class="image-caption">Predicted Mask</div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <img src="{{ url_for('static', filename='results/overlay.png') }}" alt="Overlay" class="result-image">
+          <div class="image-caption">Overlay (MRI + Tumor)</div>
+        </div>
+      </div>
+
+      <div class="text-center mt-3">
+        {% if tumor_present %}
+          <div class="alert alert-success mx-auto" style="max-width: 400px;">
+            
+          </div>
+        {% else %}
+          <div class="alert alert-danger mx-auto" style="max-width: 400px;">
+            
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <footer>
+    Brain Tumor Segmentation | Powered by Flask + Keras | © 2025
+  </footer>
+</body>
+</html>
